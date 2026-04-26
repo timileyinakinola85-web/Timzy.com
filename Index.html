@@ -1,0 +1,868 @@
+<!<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Timzy.com - Football Stats</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: #fff;
+    }
+
+    header {
+      background: #0f0;
+      color: #000;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #111;
+      padding: 10px;
+    }
+
+    nav a {
+      color: #0f0;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .card {
+      background: #111;
+      border: 1px solid #0f0;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+    }
+
+    h2 {
+      color: #0f0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #0f0;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #0f0;
+      color: #000;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      background: #111;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>⚽ Timzy.com - Football Stats</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#">Players</a>
+  <a href="#">Matches</a>
+</nav>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Top Players</h2>
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Goals</th>
+        <th>Assists</th>
+      </tr>
+      <tr>
+        <td>Cristiano Ronaldo</td>
+        <td>25</td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td>Lionel Messi</td>
+        <td>22</td>
+        <td>12</td>
+      </tr>
+      <tr>
+        <td>Kylian Mbappé</td>
+        <td>20</td>
+        <td>6</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Recent Matches</h2>
+    <table>
+      <tr>
+        <th>Match</th>
+        <th>Score</th>
+      </tr>
+      <tr>
+        <td>Arsenal vs Chelsea</td>
+        <td>2 - 1</td>
+      </tr>
+      <tr>
+        <td>Barcelona vs Real Madrid</td>
+        <td>0 - 7</td>
+      </tr>
+      <tr>
+        <td>Man United vs Liverpool</td>
+        <td>1 - 1</td>
+      </tr>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Timzy.com | Built by You 💚
+</footer>
+
+</body>
+</html>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Timzy.com - Football Stats</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #000;
+      color: #fff;
+    }
+
+    header {
+      background: #00ff00;
+      color: #000;
+      text-align: center;
+      padding: 15px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    .card {
+      background: #111;
+      border: 1px solid #00ff00;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+    }
+
+    .player {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .highlight {
+      color: #00ff00;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      background: #111;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>⚽ Timzy.com</header>
+
+<div class="container">
+
+  <input type="text" id="search" placeholder="Search player...">
+
+  <div id="players"></div>
+
+</div>
+
+<footer>© 2026 Timzy.com 💚</footer>
+
+<script>
+  const players = [
+    { name: "Cristiano Ronaldo", goals: 25, assists: 8 },
+    { name: "Lionel Messi", goals: 22, assists: 12 },
+    { name: "Kylian Mbappe", goals: 20, assists: 6 },
+    { name: "Erling Haaland", goals: 27, assists: 5 }
+  ];
+
+  const container = document.getElementById("players");
+  const search = document.getElementById("search");
+
+  function displayPlayers(list) {
+    container.innerHTML = "";
+
+    list.forEach(player => {
+      container.innerHTML += `
+        <div class="card">
+          <div class="player">
+            <span>${player.name}</span>
+            <span class="highlight">${player.goals} ⚽ | ${player.assists} 🎯</span>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  displayPlayers(players);
+
+  search.addEventListener("input", () => {
+    const value = search.value.toLowerCase();
+
+    const filtered = players.filter(p =>
+      p.name.toLowerCase().includes(value)
+    );
+
+    displayPlayers(filtered);
+  });
+</script>
+
+</body>
+</html>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Timzy.com - Football Stats</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #000;
+  color: #fff;
+}
+
+header {
+  background: #00ff00;
+  color: #000;
+  text-align: center;
+  padding: 15px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.container {
+  padding: 15px;
+}
+
+.section {
+  margin-bottom: 25px;
+}
+
+h2 {
+  color: #00ff00;
+}
+
+.card {
+  background: #111;
+  border: 1px solid #00ff00;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.match {
+  display: flex;
+  justify-content: space-between;
+}
+
+.live {
+  color: red;
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #00ff00;
+  padding: 8px;
+  text-align: center;
+}
+
+th {
+  background: #00ff00;
+  color: #000;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 10px;
+  background: #111;
+}
+</style>
+</head>
+
+<body>
+
+<header>⚽ Timzy.com</header>
+
+<div class="container">
+
+  <!-- SEARCH -->
+  <div class="section">
+    <input type="text" id="search" placeholder="Search player...">
+    <div id="players"></div>
+  </div>
+
+  <!-- LIVE MATCHES -->
+  <div class="section">
+    <h2>🔴 Live Matches</h2>
+
+    <div class="card">
+      <div class="match">
+        <span>Arsenal vs Chelsea</span>
+        <span class="live">LIVE 2 - 1</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="match">
+        <span>Barcelona vs Real Madrid</span>
+        <span class="live">LIVE 3 - 2</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LEAGUE TABLE -->
+  <div class="section">
+    <h2>🏆 League Table</h2>
+
+    <table>
+      <tr>
+        <th>#</th>
+        <th>Team</th>
+        <th>Pts</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>Man City</td>
+        <td>75</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Arsenal</td>
+        <td>72</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Liverpool</td>
+        <td>70</td>
+      </tr>
+    </table>
+  </div>
+
+</div>
+
+<footer>© 2026 Timzy.com 💚</footer>
+
+<script>
+const players = [
+  { name: "Cristiano Ronaldo", goals: 25, assists: 8 },
+  { name: "Lionel Messi", goals: 22, assists: 12 },
+  { name: "Kylian Mbappe", goals: 20, assists: 6 },
+  { name: "Erling Haaland", goals: 27, assists: 5 }
+];
+
+const container = document.getElementById("players");
+const search = document.getElementById("search");
+
+function displayPlayers(list) {
+  container.innerHTML = "";
+
+  list.forEach(player => {
+    container.innerHTML += `
+      <div class="card">
+        ${player.name} - ⚽ ${player.goals} | 🎯 ${player.assists}
+      </div>
+    `;
+  });
+}
+
+displayPlayers(players);
+
+search.addEventListener("input", () => {
+  const value = search.value.toLowerCase();
+  const filtered = players.filter(p =>
+    p.name.toLowerCase().includes(value)
+  );
+  displayPlayers(filtered);
+});
+</script>
+
+</body>
+</html>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Timzy.com Live</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #000;
+  color: #fff;
+}
+
+header {
+  background: #00ff00;
+  color: #000;
+  text-align: center;
+  padding: 15px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.container {
+  padding: 15px;
+}
+
+h2 {
+  color: #00ff00;
+}
+
+.card {
+  background: #111;
+  border: 1px solid #00ff00;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.match {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+}
+
+.live {
+  color: red;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 10px;
+  background: #111;
+}
+</style>
+</head>
+
+<body>
+
+<header>⚽ Timzy.com LIVE</header>
+
+<div class="container">
+
+  <h2>🔴 Live Matches</h2>
+  <div id="matches"></div>
+
+</div>
+
+<footer>Real-time simulation ⚡</footer>
+
+<script>
+let matches = [
+  { team1: "Arsenal", team2: "Chelsea", score1: 2, score2: 1 },
+  { team1: "Barcelona", team2: "Real Madrid", score1: 3, score2: 2 },
+  { team1: "Man United", team2: "Liverpool", score1: 1, score2: 1 }
+];
+
+const container = document.getElementById("matches");
+
+function render() {
+  container.innerHTML = "";
+
+  matches.forEach(m => {
+    container.innerHTML += `
+      <div class="card">
+        <div class="match">
+          <span>${m.team1} vs ${m.team2}</span>
+          <span class="live">LIVE ${m.score1} - ${m.score2}</span>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function updateScores() {
+  matches.forEach(m => {
+    if (Math.random() > 0.7) {
+      if (Math.random() > 0.5) {
+        m.score1++;
+      } else {
+        m.score2++;
+      }
+    }
+  });
+
+  render();
+}
+
+// initial render
+render();
+
+// update every 5 seconds
+setInterval(updateScores, 5000);
+</script>
+
+</body>
+</html>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Timzy.com Live</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #000;
+  color: #fff;
+}
+
+header {
+  background: #00ff00;
+  color: #000;
+  text-align: center;
+  padding: 15px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.container {
+  padding: 15px;
+}
+
+h2 {
+  color: #00ff00;
+}
+
+.card {
+  background: #111;
+  border: 1px solid #00ff00;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.match {
+  display: flex;
+  justify-content: space-between;
+}
+
+.live {
+  color: red;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 10px;
+  background: #111;
+}
+</style>
+</head>
+
+<body>
+
+<header>⚽ Timzy.com LIVE</header>
+
+<div class="container">
+  <h2>🌍 Live Matches</h2>
+  <div id="matches">Loading...</div>
+</div>
+
+<footer>Powered by real data ⚡</footer>
+
+<script>
+const container = document.getElementById("matches");
+
+async function getMatches() {
+  try {
+    const res = await fetch("https://www.thesportsdb.com/api/v1/json/3/livescore.php?s=Soccer");
+    const data = await res.json();
+
+    container.innerHTML = "";
+
+    if (!data.events) {
+      container.innerHTML = "<p>No live matches right now 😢</p>";
+      return;
+    }
+
+    data.events.forEach(match => {
+      container.innerHTML += `
+        <div class="card">
+          <div class="match">
+            <span>${match.strHomeTeam} vs ${match.strAwayTeam}</span>
+            <span class="live">
+              ${match.intHomeScore ?? 0} - ${match.intAwayScore ?? 0}
+            </span>
+          </div>
+        </div>
+      `;
+    });
+
+  } catch (err) {
+    container.innerHTML = "<p>Error loading matches ⚠️</p>";
+  }
+}
+
+// load matches
+getMatches();
+
+// refresh every 30 seconds
+setInterval(getMatches, 30000);
+</script>
+
+</body>
+</html>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Timzy.com</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #000;
+  color: #fff;
+}
+
+header {
+  background: #00ff00;
+  color: #000;
+  text-align: center;
+  padding: 15px;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+.container {
+  padding: 15px;
+}
+
+h2 {
+  color: #00ff00;
+}
+
+.card {
+  background: #111;
+  border: 1px solid #00ff00;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.match {
+  display: flex;
+  justify-content: space-between;
+}
+
+.live {
+  color: red;
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #00ff00;
+  padding: 6px;
+  text-align: center;
+}
+
+th {
+  background: #00ff00;
+  color: #000;
+}
+
+footer {
+  text-align: center;
+  padding: 10px;
+  background: #111;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>⚽ Timzy.com</header>
+
+<div class="container">
+
+  <!-- LIVE MATCHES -->
+  <h2>🔴 Live Matches</h2>
+  <div id="live">Loading...</div>
+
+  <!-- FIXTURES -->
+  <h2>📅 Upcoming Matches</h2>
+  <div id="fixtures">Loading...</div>
+
+  <!-- TABLE -->
+  <h2>🏆 League Table</h2>
+  <table id="table">
+    <tr>
+      <th>#</th>
+      <th>Team</th>
+      <th>Pts</th>
+    </tr>
+  </table>
+
+</div>
+
+<footer>Timzy.com ⚡ Real Football Data</footer>
+
+<script>
+const liveDiv = document.getElementById("live");
+const fixtureDiv = document.getElementById("fixtures");
+const tableDiv = document.getElementById("table");
+
+// 🔴 LIVE MATCHES
+async function getLive() {
+  try {
+    const res = await fetch("https://www.thesportsdb.com/api/v1/json/3/livescore.php?s=Soccer");
+    const data = await res.json();
+
+    liveDiv.innerHTML = "";
+
+    if (!data.events) {
+      liveDiv.innerHTML = "No live matches now";
+      return;
+    }
+
+    data.events.forEach(m => {
+      liveDiv.innerHTML += `
+        <div class="card">
+          <div class="match">
+            <span>${m.strHomeTeam} vs ${m.strAwayTeam}</span>
+            <span class="live">${m.intHomeScore ?? 0} - ${m.intAwayScore ?? 0}</span>
+          </div>
+        </div>
+      `;
+    });
+
+  } catch {
+    liveDiv.innerHTML = "Error loading live matches";
+  }
+}
+
+// 📅 FIXTURES (example league)
+async function getFixtures() {
+  try {
+    const res = await fetch("https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id=4328");
+    const data = await res.json();
+
+    fixtureDiv.innerHTML = "";
+
+    data.events.slice(0, 5).forEach(m => {
+      fixtureDiv.innerHTML += `
+        <div class="card">
+          ${m.strHomeTeam} vs ${m.strAwayTeam} <br>
+          <small>${m.dateEvent}</small>
+        </div>
+      `;
+    });
+
+  } catch {
+    fixtureDiv.innerHTML = "Error loading fixtures";
+  }
+}
+
+// 🏆 TABLE (simple simulated from API data)
+async function getTable() {
+  try {
+    const res = await fetch("https://www.thesportsdb.com/api/v1/json/3/lookuptable.php?l=4328&s=2023-2024");
+    const data = await res.json();
+
+    data.table.slice(0, 10).forEach((team, index) => {
+      tableDiv.innerHTML += `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${team.name}</td>
+          <td>${team.total}</td>
+        </tr>
+      `;
+    });
+
+  } catch {
+    tableDiv.innerHTML += "<tr><td colspan='3'>Error loading table</td></tr>";
+  }
+}
+
+// LOAD ALL
+getLive();
+getFixtures();
+getTable();
+
+// AUTO REFRESH
+setInterval(getLive, 30000);
+</script>
+
+</body>
+</html>
